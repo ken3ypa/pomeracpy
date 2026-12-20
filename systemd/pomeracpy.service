@@ -1,0 +1,11 @@
+[Unit]
+Description=pomeracpy Linux framebuffer mirror and remote keyboard
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/pomeracpy --host 0.0.0.0 --port 18765 --layout jis
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
