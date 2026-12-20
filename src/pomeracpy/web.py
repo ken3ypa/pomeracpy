@@ -387,6 +387,12 @@ def render_html(width: int, height: int, read_only: bool = False, has_backlight:
 
 <script>
 const READ_ONLY = {ro_flag};
+if (window.location.search.includes("token=")) {{
+  const url = new URL(window.location.href);
+  url.searchParams.delete("token");
+  const qs = url.searchParams.toString();
+  window.history.replaceState(null, "", url.pathname + (qs ? "?" + qs : "") + url.hash);
+}}
 const stage = document.getElementById("stage");
 const chassis = document.getElementById("chassis");
 const screenImg = document.getElementById("screen");

@@ -138,6 +138,8 @@ def test_token_authentication():
             assert r.status == 200
             cookie = r.headers["Set-Cookie"]
             assert "pomeracpy_token=secret123" in cookie
+            body = r.read().decode("utf-8")
+            assert "history.replaceState" in body
 
         req = urllib.request.Request(
             f"{base}/frame.jpg",
