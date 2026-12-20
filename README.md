@@ -17,6 +17,10 @@ Browser-based screen mirror and remote keyboard for Linux framebuffer devices su
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
+<img src="assets/demo.gif" alt="pomeracpy browser viewer demo" width="880" />
+
+<sub><i>Browser viewer streaming a 1024x600 Linux framebuffer with remote keyboard input and ASCII clipboard paste.</i></sub>
+
 </div>
 
 pomeracpy streams a Linux framebuffer (/dev/fb0) to any web browser and injects key events back into the device through /dev/uinput. It needs no X11, Wayland, or VNC client, making it suitable for console-first handhelds like Pomera DM250 running Debian, as well as Raspberry Pi and other embedded Linux devices.
